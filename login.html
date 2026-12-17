@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>登入｜小丸的日語之旅</title>
+<style>body{background:#faf8f0;color:#233950;font:16px/1.65 sans-serif;display:grid;place-items:center;min-height:95vh;margin:0}main{background:white;text-align:center;border-radius:28px;overflow:hidden;width:min(92%,430px);box-shadow:0 6px #e4e2d8}header{background:#ccebe1;padding:32px 0 20px}b{display:inline-block;border-radius:20px;padding:0 14px;font-size:44px;background:#ea6347;color:white}h1{font-size:28px;margin:10px 0 0}p{padding:0 15px}#google{display:grid;justify-content:center}small{display:block;color:#566b79;margin:20px}a{color:#17645b}</style>
+<main><header><b>あ</b><h1>小丸的日語之旅</h1>JLPT N5　・　日語冒險記</header><p>使用任一 @gmail.com 帳號登入</p><div id="google"></div><p role="status" id="message">正在載入 Google 登入…</p><small>只用於確認身分，不讀取 Gmail 郵件。<br>遊戲進度保存在此瀏覽器。</small></main>
+<script>
+const msg=document.querySelector('#message')
+function fail(text){msg.textContent=text+'　';let a=document.createElement('a');a.href='/';a.textContent='重新登入';msg.append(a)}
+async function callback({credential}){
+ try{const res=await fetch('/auth/google',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({credential})})
+ if(res.status===204)return location.replace('/')
+ fail(res.status===403?'請使用以 @gmail.com 結尾的 Google 帳號。':'驗證未成功或已逾時。')}catch{fail('請檢查網路連線。')}
+}
+function init(){google.accounts.id.initialize({client_id:'CLIENT_ID',nonce:'NONCE_VALUE',callback,auto_select:false});google.accounts.id.renderButton(document.querySelector('#google'),{theme:'outline',size:'large',shape:'pill',locale:'zh-TW'});msg.textContent=''}
+</script><script src="https://accounts.google.com/gsi/client" async onload="init()" onerror="fail('無法載入 Google 登入。')"></script></html>

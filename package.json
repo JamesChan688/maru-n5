@@ -1,0 +1,1 @@
+{"name":"maru-google","private":true,"type":"module","scripts":{"start":"node server.js","test":"node --test"},"dependencies":{"google-auth-library":"^11.4.1"}}
